@@ -99,10 +99,10 @@ export const categories: Category[] = [
 	{
 		name: "Asteroids",
 		items: ["chiron"],
-	},
+  },
 	{
 		name: "Lots",
-		items: ["fortune"],
+		items: ["lot-fortune", "lot-spirit", "lot-eros"],
 	},
 ];
 
