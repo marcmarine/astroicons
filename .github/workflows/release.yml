@@ -54,3 +54,12 @@ jobs:
       - name: Publish package
         working-directory: ${{ matrix.path }}
         run: npm publish --access public
+
+  deploy-docs:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
