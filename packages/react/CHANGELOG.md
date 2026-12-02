@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/marcmarine/astroicons/compare/react-v0.5.1...react-v0.6.0) (2026-12-02)
+
+
+### Features
+
+* Add icons for astrological lots ([b1f65d8](https://github.com/marcmarine/astroicons/commit/b1f65d81bfc1e34df3b54fd8cb8bf7c9f9714ce7))
+* Add icons for the four elements ([3790c0c](https://github.com/marcmarine/astroicons/commit/3790c0c8b7ae3ee431370f0c46ebe13a5c6ce8a1))
+
 ## [0.5.1](https://github.com/marcmarine/astroicons/compare/react-v0.5.0...react-v0.5.1) (2026-11-21)
 
 
