@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/marcmarine/astroicons/compare/react-v0.6.0...react-v0.7.0) (2026-12-26)
+
+
+### Features
+
+* Add nonScalingStroke prop ([4d84664](https://github.com/marcmarine/astroicons/commit/4d8466477e3a51c432a764bf1acc710adce11a4b))
+
 ## [0.6.0](https://github.com/marcmarine/astroicons/compare/react-v0.5.1...react-v0.6.0) (2026-12-02)
 
 
