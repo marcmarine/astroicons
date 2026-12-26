@@ -1,4 +1,3 @@
-import { Icon } from "@astroicons/react/icon";
 import { useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useArrowKeys } from "../hooks/useArrowKeys";
@@ -7,22 +6,14 @@ import { useModalDialog } from "../hooks/useModalDialog";
 import { useSelectedIcon } from "../hooks/useSelectedIcon";
 import type { IconData } from "../lib/icons";
 import { detailPath, previewPath } from "../lib/routes";
-import { useIconProps } from "../stores/icon-options";
 import { searchInputRef } from "../stores/panel";
 import ActionButton from "./ActionButton";
 import Customize from "./Customize";
+import IconCanvas from "./IconCanvas";
 import IconCode from "./IconCode";
 import IconPager from "./IconPager";
 import Logo from "./Logo";
 import PanelButton from "./PanelButton";
-
-const ICON_SIZE = 24;
-const GRID_MARGIN = 2;
-const GRID_SIZE = ICON_SIZE + GRID_MARGIN * 2;
-const GRID_LINES = Array.from(
-	{ length: GRID_SIZE + 1 },
-	(_, i) => `M${i} 0V${GRID_SIZE}M0 ${i}H${GRID_SIZE}`,
-).join("");
 
 export default function ExpandedDetail() {
 	const { expanded } = useSelectedIcon();
@@ -32,7 +23,6 @@ export default function ExpandedDetail() {
 
 function DetailDialog({ symbol }: { symbol: string }) {
 	const [, navigate] = useLocation();
-	const { size: _size, ...iconProps } = useIconProps();
 	const detail = useIconDetail(symbol);
 
 	const reduce = () => navigate(previewPath(symbol), { transition: true });
@@ -94,25 +84,7 @@ function DetailDialog({ symbol }: { symbol: string }) {
 				<div className="lg:@container-size flex items-center justify-center min-h-0">
 					<div className="w-full max-w-lg lg:w-[min(100cqw,100cqh-1.75rem)] lg:max-w-none">
 						<div className="vt-icon p-4 aspect-square border border-(--border-color) rounded-md">
-							<div className="relative size-full flex items-center justify-center">
-								<svg
-									aria-hidden="true"
-									viewBox={`0 0 ${GRID_SIZE} ${GRID_SIZE}`}
-									className="absolute inset-0 size-full overflow-visible opacity-10"
-								>
-									<path
-										d={GRID_LINES}
-										stroke="currentColor"
-										vectorEffect="non-scaling-stroke"
-									/>
-								</svg>
-								<Icon
-									name={icon.name}
-									{...iconProps}
-									size={`${(ICON_SIZE / GRID_SIZE) * 100}%`}
-									className="relative"
-								/>
-							</div>
+							<IconCanvas name={icon.name} />
 						</div>
 						<p className="mt-3 flex items-center gap-1.5 text-xs">
 							<span className="opacity-60">Powered by</span>
