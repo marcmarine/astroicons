@@ -54,7 +54,14 @@ va-code-block {
 	--va-code-block-font-size: 0.8125rem;
 }
 
+va-code-block::part(card) {
+	border: 1px solid var(--border-color);
+	border-radius: 0.375rem;
+	overflow: hidden;
+}
+
 va-code-block::part(pre-content) {
+	border-width: 0 0 1px;
 	height: 100px;
 	overflow: auto;
 	background-color: light-dark(rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.5));
@@ -63,6 +70,16 @@ va-code-block::part(pre-content) {
 va-code-block::part(select),
 va-code-block::part(copy-button) {
 	font-size: 0.875rem;
+}
+
+va-code-block::part(select) {
+	border-width: 0 1px 0 0;
+	border-bottom-left-radius: calc(0.375rem - 1px);
+}
+
+va-code-block::part(copy-button) {
+	border-width: 0;
+	border-bottom-right-radius: calc(0.375rem - 1px);
 }
 
 va-code-block::part(select):active,
