@@ -20,7 +20,7 @@ export default function OptionsPanel() {
 				.join(" ")}
 		>
 			<div className="sticky top-22 border border-(--border-color) rounded-lg bg-white/1">
-				<Customize />
+				<Customize className="w-56 border-b" />
 				<CategoryFilter categories={categories.map((c) => c.name)} />
 			</div>
 		</aside>

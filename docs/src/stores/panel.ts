@@ -25,7 +25,7 @@ interface PanelState {
 export const usePanel = create<PanelState>((set) => ({
 	query: "",
 	showFilters: true,
-	showCustomize: false,
+	showCustomize: true,
 	activeCategories: categories.map((c) => c.name),
 	selectedCategory: null,
 	codeFormat: "SVG",

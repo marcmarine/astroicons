@@ -10,6 +10,7 @@ import { detailPath, previewPath } from "../lib/routes";
 import { useIconProps } from "../stores/icon-options";
 import { searchInputRef } from "../stores/panel";
 import ActionButton from "./ActionButton";
+import Customize from "./Customize";
 import IconCode from "./IconCode";
 import IconPager from "./IconPager";
 import Logo from "./Logo";
@@ -123,8 +124,11 @@ function DetailDialog({ symbol }: { symbol: string }) {
 						</p>
 					</div>
 				</div>
-				<div className="vt-code h-64 lg:h-auto lg:mb-7 min-h-0">
-					<IconCode name={icon.name} svg={svg} fill />
+				<div className="flex flex-col gap-4 min-h-0 lg:mb-7">
+					<Customize className="border rounded-md" />
+					<div className="vt-code h-64 lg:h-auto lg:flex-1 min-h-0">
+						<IconCode name={icon.name} svg={svg} fill />
+					</div>
 				</div>
 			</div>
 			<div className="flex items-end justify-between">
