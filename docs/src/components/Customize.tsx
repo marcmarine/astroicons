@@ -7,7 +7,8 @@ interface CustomizePanelProps {
 }
 
 export default function Customize({ className }: CustomizePanelProps) {
-	const { size, strokeWidth, color, rounded, set, reset } = useIconOptions();
+	const { size, strokeWidth, color, rounded, nonScalingStroke, set, reset } =
+		useIconOptions();
 	const isCustomized = useIsCustomized();
 	const toggleRef = useRef<HTMLButtonElement>(null);
 	const isOpen = usePanel((s) => s.showCustomize);
@@ -151,6 +152,24 @@ export default function Customize({ className }: CustomizePanelProps) {
 									/>
 								</div>
 							</div>
+
+							<label
+								title="Keep the stroke width in pixels at any size"
+								className="relative -mx-1 mt-2 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-(--border-color) text-xs cursor-pointer hover:bg-(--color-base)/2 transition-all has-focus-visible:border-(--color-base)/40"
+							>
+								<span className="truncate">Non-scaling</span>
+								<input
+									type="checkbox"
+									aria-label="Non-scaling stroke"
+									checked={nonScalingStroke}
+									onChange={(e) => set({ nonScalingStroke: e.target.checked })}
+									className="peer sr-only"
+								/>
+								<span
+									aria-hidden="true"
+									className="w-3 h-1.75 shrink-0 rounded-xs border border-current peer-checked:bg-current"
+								/>
+							</label>
 						</fieldset>
 
 						<div>

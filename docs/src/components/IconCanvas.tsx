@@ -1,5 +1,5 @@
 import { Icon, type IconName } from "@astroicons/react/icon";
-import { useIconProps } from "../stores/icon-options";
+import { useIconOptions, useMagnifiedIconProps } from "../stores/icon-options";
 
 const MIN_SIZE = 8;
 const MAX_CELLS = 64;
@@ -22,7 +22,8 @@ function getGrid(iconSize: number) {
 }
 
 export default function IconCanvas({ name }: { name: IconName }) {
-	const { size, ...iconProps } = useIconProps();
+	const size = useIconOptions((s) => s.size);
+	const iconProps = useMagnifiedIconProps();
 	const { cells, lines, iconScale } = getGrid(size);
 
 	return (

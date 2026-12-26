@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
+import { toScalingStrokeWidth } from "../lib/svg";
 
 export interface IconOptionValues {
 	size: number;
@@ -7,6 +8,7 @@ export interface IconOptionValues {
 	/** `null` keeps `currentColor`, so icons follow the theme. */
 	color: string | null;
 	rounded: boolean;
+	nonScalingStroke: boolean;
 }
 
 interface IconOptions extends IconOptionValues {
@@ -19,6 +21,7 @@ const DEFAULT_OPTIONS: IconOptionValues = {
 	strokeWidth: 1.5,
 	color: null,
 	rounded: false,
+	nonScalingStroke: false,
 };
 
 export const useIconOptions = create<IconOptions>((set) => ({
@@ -37,17 +40,19 @@ export function useIsCustomized() {
 
 export function useIconOptionValues(): IconOptionValues {
 	return useIconOptions(
-		useShallow(({ size, strokeWidth, color, rounded }) => ({
+		useShallow(({ size, strokeWidth, color, rounded, nonScalingStroke }) => ({
 			size,
 			strokeWidth,
 			color,
 			rounded,
+			nonScalingStroke,
 		})),
 	);
 }
 
 export function useIconProps() {
-	const { size, strokeWidth, color, rounded } = useIconOptionValues();
+	const { size, strokeWidth, color, rounded, nonScalingStroke } =
+		useIconOptionValues();
 
 	return {
 		size,
@@ -55,5 +60,21 @@ export function useIconProps() {
 		color: color ?? undefined,
 		strokeLinecap: rounded ? "round" : undefined,
 		strokeLinejoin: rounded ? "round" : undefined,
+		nonScalingStroke,
 	} as const;
+}
+
+/**
+ * Props for previews larger than `size`. A non-scaling stroke would look thinner
+ * there than in the real icon, so its width is scaled along with the preview.
+ */
+export function useMagnifiedIconProps() {
+	const { size, strokeWidth, nonScalingStroke, ...props } = useIconProps();
+
+	return {
+		...props,
+		strokeWidth: nonScalingStroke
+			? toScalingStrokeWidth(strokeWidth, size)
+			: strokeWidth,
+	};
 }

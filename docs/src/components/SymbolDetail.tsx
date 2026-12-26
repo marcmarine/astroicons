@@ -2,7 +2,7 @@ import { Icon } from "@astroicons/react/icon";
 import { useLocation } from "wouter";
 import { useIconDetail } from "../hooks/useIconDetail";
 import { detailPath, previewPath } from "../lib/routes";
-import { useIconProps } from "../stores/icon-options";
+import { useMagnifiedIconProps } from "../stores/icon-options";
 import ActionButton from "./ActionButton";
 import IconCode from "./IconCode";
 import IconPager from "./IconPager";
@@ -14,7 +14,7 @@ interface SymbolDetailProps {
 
 export default function SymbolDetail({ symbol }: SymbolDetailProps) {
 	const [, navigate] = useLocation();
-	const { size: _size, ...iconProps } = useIconProps();
+	const iconProps = useMagnifiedIconProps();
 	const detail = useIconDetail(symbol);
 
 	if (!detail) return null;

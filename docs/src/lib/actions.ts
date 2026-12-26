@@ -1,7 +1,8 @@
 import { strToU8, zipSync } from "fflate";
+import { toScalableSvg } from "./svg";
 
 async function svgToPngBlob(svg: string, scale = 2): Promise<Blob> {
-	const svgBlob = new Blob([svg], {
+	const svgBlob = new Blob([toScalableSvg(svg)], {
 		type: "image/svg+xml;charset=utf-8",
 	});
 

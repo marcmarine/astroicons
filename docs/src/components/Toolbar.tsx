@@ -6,7 +6,8 @@ import SearchInput from "./SearchInput";
 
 export default function Toolbar() {
 	const { searchTerm, filteredIcons } = useFilteredIcons();
-	const { size, strokeWidth, color, rounded } = useIconOptionValues();
+	const { size, strokeWidth, color, rounded, nonScalingStroke } =
+		useIconOptionValues();
 	const scrollMarkerRef = useRef<HTMLSpanElement>(null);
 	const [hasScrolledPastInput, setHasScrolledPastInput] = useState(false);
 
@@ -46,7 +47,8 @@ export default function Toolbar() {
 					</p>
 					<p className="text-[10px] font-mono opacity-60">
 						{size}x{size}, {color ?? "currentColor"} stroke, {strokeWidth}px
-						stroke width{rounded && ", round caps"}
+						stroke width{nonScalingStroke && " (non-scaling)"}
+						{rounded && ", round caps"}
 					</p>
 				</div>
 				<div
