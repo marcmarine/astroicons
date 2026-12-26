@@ -1,5 +1,5 @@
-import { useId } from "react";
-import { useIconOptions } from "../stores/icon-options";
+import { useId, useRef } from "react";
+import { useIconOptions, useIsCustomized } from "../stores/icon-options";
 import { usePanel } from "../stores/panel";
 
 interface CustomizePanelProps {
@@ -7,7 +7,9 @@ interface CustomizePanelProps {
 }
 
 export default function Customize({ className }: CustomizePanelProps) {
-	const { size, strokeWidth, color, rounded, set } = useIconOptions();
+	const { size, strokeWidth, color, rounded, set, reset } = useIconOptions();
+	const isCustomized = useIsCustomized();
+	const toggleRef = useRef<HTMLButtonElement>(null);
 	const isOpen = usePanel((s) => s.showCustomize);
 	const toggle = usePanel((s) => s.toggleCustomize);
 
@@ -22,21 +24,37 @@ export default function Customize({ className }: CustomizePanelProps) {
 				.filter(Boolean)
 				.join(" ")}
 		>
-			<h3 className="font-semibold text-sm">
-				<button
-					type="button"
-					onClick={toggle}
-					aria-expanded={isOpen}
-					aria-controls={contentId}
-					className="w-full px-4 py-3 flex items-center justify-between text-left cursor-pointer rounded-md outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-primary)"
-				>
-					Customize
-					<span
-						aria-hidden="true"
-						className={`w-3 border-t border-current ${isOpen ? "h-px" : "h-[7px] border-b"}`}
-					/>
-				</button>
-			</h3>
+			<div className="relative">
+				<h3 className="font-semibold text-sm">
+					<button
+						ref={toggleRef}
+						type="button"
+						onClick={toggle}
+						aria-expanded={isOpen}
+						aria-controls={contentId}
+						className="w-full px-4 py-3 flex items-center justify-between text-left cursor-pointer rounded-md outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-primary)"
+					>
+						Customize
+						<span
+							aria-hidden="true"
+							className={`w-3 border-t border-current ${isOpen ? "h-px" : "h-[7px] border-b"}`}
+						/>
+					</button>
+				</h3>
+				{isCustomized && (
+					<button
+						type="button"
+						onClick={() => {
+							reset();
+							// This button disappears, so keep the focus in the panel
+							toggleRef.current?.focus();
+						}}
+						className="absolute inset-y-0 right-9 my-auto h-fit px-2 py-1 text-xs rounded opacity-60 hover:opacity-100 hover:bg-(--color-base)/5 focus-visible:opacity-100 cursor-pointer"
+					>
+						Reset
+					</button>
+				)}
+			</div>
 			<div
 				id={contentId}
 				inert={!isOpen}

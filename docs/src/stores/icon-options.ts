@@ -11,15 +11,29 @@ export interface IconOptionValues {
 
 interface IconOptions extends IconOptionValues {
 	set: (updates: Partial<IconOptionValues>) => void;
+	reset: () => void;
 }
 
-export const useIconOptions = create<IconOptions>((set) => ({
+const DEFAULT_OPTIONS: IconOptionValues = {
 	size: 32,
 	strokeWidth: 1.5,
 	color: null,
 	rounded: false,
+};
+
+export const useIconOptions = create<IconOptions>((set) => ({
+	...DEFAULT_OPTIONS,
 	set: (updates) => set(updates),
+	reset: () => set(DEFAULT_OPTIONS),
 }));
+
+export function useIsCustomized() {
+	return useIconOptions((options) =>
+		(Object.keys(DEFAULT_OPTIONS) as (keyof IconOptionValues)[]).some(
+			(key) => options[key] !== DEFAULT_OPTIONS[key],
+		),
+	);
+}
 
 export function useIconOptionValues(): IconOptionValues {
 	return useIconOptions(
