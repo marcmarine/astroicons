@@ -1,6 +1,6 @@
 import { Icon } from "@astroicons/react/icon";
 import { useEffect } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useArrowKeys } from "../hooks/useArrowKeys";
 import { useIconDetail } from "../hooks/useIconDetail";
 import { useModalDialog } from "../hooks/useModalDialog";
@@ -12,6 +12,7 @@ import { searchInputRef } from "../stores/panel";
 import ActionButton from "./ActionButton";
 import IconCode from "./IconCode";
 import IconPager from "./IconPager";
+import Logo from "./Logo";
 import PanelButton from "./PanelButton";
 
 const GRID_LINES = Array.from(
@@ -87,29 +88,42 @@ function DetailDialog({ symbol }: { symbol: string }) {
 			</div>
 			<div className="flex-1 min-h-0 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)] not-lg:min-h-fit">
 				<div className="lg:@container-size flex items-center justify-center min-h-0">
-					<div className="vt-icon p-4 w-full max-w-lg lg:w-[min(100cqw,100cqh)] lg:max-w-none aspect-square border border-(--border-color) rounded-md">
-						<div className="relative size-full">
-							<svg
-								aria-hidden="true"
-								viewBox="0 0 24 24"
-								className="absolute inset-0 size-full overflow-visible opacity-10"
-							>
-								<path
-									d={GRID_LINES}
-									stroke="currentColor"
-									vectorEffect="non-scaling-stroke"
+					<div className="w-full max-w-lg lg:w-[min(100cqw,100cqh-1.75rem)] lg:max-w-none">
+						<div className="vt-icon p-4 aspect-square border border-(--border-color) rounded-md">
+							<div className="relative size-full">
+								<svg
+									aria-hidden="true"
+									viewBox="0 0 24 24"
+									className="absolute inset-0 size-full overflow-visible opacity-10"
+								>
+									<path
+										d={GRID_LINES}
+										stroke="currentColor"
+										vectorEffect="non-scaling-stroke"
+									/>
+								</svg>
+								<Icon
+									name={icon.name}
+									{...iconProps}
+									size="100%"
+									className="relative"
 								/>
-							</svg>
-							<Icon
-								name={icon.name}
-								{...iconProps}
-								size="100%"
-								className="relative"
-							/>
+							</div>
 						</div>
+						<p className="mt-3 flex items-center gap-1.5 text-xs">
+							<span className="opacity-60">Powered by</span>
+							<Link
+								href="/"
+								transition
+								className="flex items-center gap-1 font-bold hover:underline"
+							>
+								<Logo size={14} />
+								Astroicons
+							</Link>
+						</p>
 					</div>
 				</div>
-				<div className="vt-code h-64 lg:h-auto min-h-0">
+				<div className="vt-code h-64 lg:h-auto lg:mb-7 min-h-0">
 					<IconCode name={icon.name} svg={svg} fill />
 				</div>
 			</div>
