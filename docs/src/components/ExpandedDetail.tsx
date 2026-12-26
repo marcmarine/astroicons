@@ -16,9 +16,12 @@ import IconPager from "./IconPager";
 import Logo from "./Logo";
 import PanelButton from "./PanelButton";
 
+const ICON_SIZE = 24;
+const GRID_MARGIN = 2;
+const GRID_SIZE = ICON_SIZE + GRID_MARGIN * 2;
 const GRID_LINES = Array.from(
-	{ length: 25 },
-	(_, i) => `M${i} 0V24M0 ${i}H24`,
+	{ length: GRID_SIZE + 1 },
+	(_, i) => `M${i} 0V${GRID_SIZE}M0 ${i}H${GRID_SIZE}`,
 ).join("");
 
 export default function ExpandedDetail() {
@@ -91,10 +94,10 @@ function DetailDialog({ symbol }: { symbol: string }) {
 				<div className="lg:@container-size flex items-center justify-center min-h-0">
 					<div className="w-full max-w-lg lg:w-[min(100cqw,100cqh-1.75rem)] lg:max-w-none">
 						<div className="vt-icon p-4 aspect-square border border-(--border-color) rounded-md">
-							<div className="relative size-full">
+							<div className="relative size-full flex items-center justify-center">
 								<svg
 									aria-hidden="true"
-									viewBox="0 0 24 24"
+									viewBox={`0 0 ${GRID_SIZE} ${GRID_SIZE}`}
 									className="absolute inset-0 size-full overflow-visible opacity-10"
 								>
 									<path
@@ -106,7 +109,7 @@ function DetailDialog({ symbol }: { symbol: string }) {
 								<Icon
 									name={icon.name}
 									{...iconProps}
-									size="100%"
+									size={`${(ICON_SIZE / GRID_SIZE) * 100}%`}
 									className="relative"
 								/>
 							</div>
