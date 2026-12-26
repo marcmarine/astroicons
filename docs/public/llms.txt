@@ -55,15 +55,16 @@ export function Symbol({ name }: { name: IconName }) {
 
 Every icon component forwards its `ref` to the `<svg>` element and accepts:
 
-| Prop          | Type                           | Default          |
-| ------------- | ------------------------------ | ---------------- |
-| `size`        | `string \| number`             | `24`             |
-| `color`       | `string`                       | `'currentColor'` |
-| `strokeWidth` | `string \| number`             | `1`              |
-| `className`   | `string`                       | —                |
-| `...rest`     | `SVGAttributes<SVGSVGElement>` | —                |
+| Prop               | Type                           | Default          |
+| ------------------ | ------------------------------ | ---------------- |
+| `size`             | `string \| number`             | `24`             |
+| `color`            | `string`                       | `'currentColor'` |
+| `strokeWidth`      | `string \| number`             | `1`              |
+| `nonScalingStroke` | `boolean`                      | `false`          |
+| `className`        | `string`                       | —                |
+| `...rest`          | `SVGAttributes<SVGSVGElement>` | —                |
 
-`size` sets both `width` and `height`; `color` sets the `stroke`.
+`size` sets both `width` and `height`; `color` sets the `stroke`. `nonScalingStroke` keeps `strokeWidth` in screen pixels, regardless of the icon size.
 
 ### Exports
 

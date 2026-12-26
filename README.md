@@ -80,13 +80,16 @@ _20+ astronomical symbols — planets, signs, and aspects_
 
 React icon components accept the following props:
 
-| Prop          | Type                           | Default          |
-| ------------- | ------------------------------ | ---------------- |
-| `size`        | `string \| number`             | `24`             |
-| `color`       | `string`                       | `'currentColor'` |
-| `strokeWidth` | `string \| number`             | `1`              |
-| `className`   | `string`                       | —                |
-| `...rest`     | `SVGAttributes<SVGSVGElement>` | —                |
+| Prop               | Type                           | Default          |
+| ------------------ | ------------------------------ | ---------------- |
+| `size`             | `string \| number`             | `24`             |
+| `color`            | `string`                       | `'currentColor'` |
+| `strokeWidth`      | `string \| number`             | `1`              |
+| `nonScalingStroke` | `boolean`                      | `false`          |
+| `className`        | `string`                       | —                |
+| `...rest`          | `SVGAttributes<SVGSVGElement>` | —                |
+
+`nonScalingStroke` keeps `strokeWidth` in screen pixels, regardless of the icon size.
 
 ## Resources
 

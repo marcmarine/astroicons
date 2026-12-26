@@ -16,6 +16,7 @@ export type IconProps = SVGAttributes<SVGSVGElement> & {
 	size?: string | number;
 	strokeWidth?: string | number;
 	color?: string;
+	nonScalingStroke?: boolean;
 };
 
 export type Icon = ForwardRefExoticComponent<

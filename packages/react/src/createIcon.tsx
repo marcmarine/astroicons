@@ -1,12 +1,26 @@
-import { createElement, forwardRef, type ReactElement } from "react";
+import {
+	createElement,
+	forwardRef,
+	type ReactElement,
+	type SVGAttributes,
+} from "react";
 import defaultAttributes from "./defaultAttributes";
 import type { Icon, IconNode, IconNodeElement, IconProps } from "./types";
+
+const nonScalingAttributes = {
+	vectorEffect: "non-scaling-stroke",
+} satisfies SVGAttributes<SVGElement>;
 
 const toElement = (
 	[tag, attrs, children]: IconNodeElement,
 	key: number,
+	sharedAttributes?: SVGAttributes<SVGElement>,
 ): ReactElement =>
-	createElement(tag, { key, ...attrs }, children?.map(toElement));
+	createElement(
+		tag,
+		{ key, ...sharedAttributes, ...attrs },
+		children?.map((child, index) => toElement(child, index, sharedAttributes)),
+	);
 
 const createIcon = (iconName: string, iconNode: IconNode): Icon => {
 	const Component = forwardRef<SVGSVGElement, IconProps>(
@@ -15,6 +29,7 @@ const createIcon = (iconName: string, iconNode: IconNode): Icon => {
 				size = 24,
 				strokeWidth = 1,
 				color = "currentColor",
+				nonScalingStroke = false,
 				className,
 				...rest
 			},
@@ -32,7 +47,13 @@ const createIcon = (iconName: string, iconNode: IconNode): Icon => {
 					className,
 					...rest,
 				},
-				iconNode.map(toElement),
+				iconNode.map((node, index) =>
+					toElement(
+						node,
+						index,
+						nonScalingStroke ? nonScalingAttributes : undefined,
+					),
+				),
 			),
 	);
 
