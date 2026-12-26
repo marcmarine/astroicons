@@ -25,6 +25,9 @@ export function formatSvg(svg: string): string {
 		.join("\n");
 }
 
+export const toPascalCase = (s: string) =>
+	s.split("-").map(capitalize).join("");
+
 export function escapeRegExp(value: string): string {
 	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

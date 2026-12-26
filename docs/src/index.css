@@ -50,12 +50,31 @@ va-code-block {
 	--va-border-color: var(--border-color);
 	--va-background-color-default: transparent;
 	--va-foreground-color-default: var(--color-base);
+	--va-font-family-headings: var(--font-family-base);
+	--va-code-block-font-size: 0.8125rem;
 }
 
 va-code-block::part(pre-content) {
 	height: 100px;
 	overflow: auto;
 	background-color: light-dark(rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.5));
+}
+
+va-code-block::part(select),
+va-code-block::part(copy-button) {
+	font-size: 0.875rem;
+}
+
+va-code-block::part(select):active,
+va-code-block::part(copy-button):active {
+	color: var(--color-base);
+	background-color: color-mix(in srgb, var(--color-base) 12%, transparent);
+}
+
+va-code-block::part(select):focus-visible,
+va-code-block::part(copy-button):focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: -2px;
 }
 
 @media (max-width: 640px) {

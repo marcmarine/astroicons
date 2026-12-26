@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { copyPngToClipboard, downloadIcon } from "../lib/actions";
 import { icons } from "../lib/icons";
+import { getReactSnippet } from "../lib/react-snippet";
 import { customizeSvg, getIconSvg, toSvgDataUrl } from "../lib/svg";
 import { formatSvg } from "../lib/utils";
 import { useIconOptionValues, useIconProps } from "../stores/icon-options";
@@ -117,7 +118,16 @@ export default function SymbolDetail({ symbol }: SymbolDetailProps) {
 					</button>
 				</div>
 				<div className="flex-0 basis-full">
-					<va-code-block language="html" text={formatSvg(svg)} />
+					<va-code-block>
+						<pre data-label="SVG">
+							<code className="language-html">{formatSvg(svg)}</code>
+						</pre>
+						<pre data-label="React">
+							<code className="language-tsx">
+								{getReactSnippet(icon.name, iconOptions)}
+							</code>
+						</pre>
+					</va-code-block>
 				</div>
 				<div className="-mx-1 -mb-1 sm:mb-0 flex-1 basis-full flex items-end justify-between mt-4">
 					<div className="flex gap-px">
