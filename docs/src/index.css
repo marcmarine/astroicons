@@ -2,6 +2,7 @@
 @import "./styles/gradient.css";
 @import "./styles/noise.css";
 @import "./styles/stars.css";
+@import "./styles/transitions.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -94,8 +95,12 @@ va-code-block::part(copy-button):focus-visible {
 	outline-offset: -2px;
 }
 
+va-code-block[fill]::part(pre-content) {
+	height: auto;
+}
+
 @media (max-width: 640px) {
-	va-code-block {
+	va-code-block:not([fill]) {
 		display: none;
 	}
 }

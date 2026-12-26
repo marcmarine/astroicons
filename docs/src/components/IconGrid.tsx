@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
-import { useRoute } from "wouter";
 import { useFilteredIcons } from "../hooks/useFilteredIcons";
+import { useSelectedIcon } from "../hooks/useSelectedIcon";
 import type { IconData } from "../lib/icons";
 import { scrollToCategory, slugify } from "../lib/utils";
 import { usePanel } from "../stores/panel";
@@ -9,8 +9,9 @@ import IconCard from "./IconCard";
 import SymbolDetail from "./SymbolDetail";
 
 export default function IconGrid() {
-	const [, params] = useRoute("/:symbol");
-	const selected = params?.symbol !== "categories" ? params?.symbol : undefined;
+	const { preview, expanded } = useSelectedIcon();
+	// Stays mounted but hidden under the expanded detail, ready to reduce into
+	const selected = preview ?? expanded;
 
 	const selectedCategory = usePanel((s) => s.selectedCategory);
 	const { filteredIcons } = useFilteredIcons();
@@ -38,11 +39,11 @@ export default function IconGrid() {
 							>
 								{cat}
 							</h3>
-							<IconList icons={items} />
+							<IconList icons={items} selected={preview} />
 						</section>
 					))
 				) : (
-					<IconList icons={filteredIcons} />
+					<IconList icons={filteredIcons} selected={preview} />
 				)}
 				<div className="fixed inset-x-0 bottom-0 backdrop-blur-xl h-[20vh] transform rotate-180 mask-[linear-gradient(#000,transparent_85%,transparent)] pointer-events-none"></div>
 			</div>
@@ -58,7 +59,7 @@ export default function IconGrid() {
 						}}
 						exit={{ y: "102%", opacity: 0, filter: "blur(10px)" }}
 						transition={{ type: "spring", stiffness: 300, damping: 30 }}
-						className="mx-1 mb-2.5 mt-12 sticky bottom-2 z-20 rounded-lg border border-(--border-color)"
+						className={`mx-1 mb-2.5 mt-12 sticky bottom-2 z-20 rounded-lg border border-(--border-color) ${expanded ? "invisible" : "vt-detail"}`}
 					>
 						<SymbolDetail symbol={selected} />
 					</motion.div>
@@ -68,11 +69,20 @@ export default function IconGrid() {
 	);
 }
 
-function IconList({ icons }: { icons: IconData[] }) {
+interface IconListProps {
+	icons: IconData[];
+	selected?: string;
+}
+
+function IconList({ icons, selected }: IconListProps) {
 	return (
 		<div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-2">
 			{icons.map((icon) => (
-				<IconCard key={icon.name} name={icon.name} />
+				<IconCard
+					key={icon.name}
+					name={icon.name}
+					isSelected={icon.name === selected}
+				/>
 			))}
 		</div>
 	);

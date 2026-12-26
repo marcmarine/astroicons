@@ -1,0 +1,56 @@
+.vt-detail {
+	view-transition-name: icon-detail;
+}
+
+/* Only the visible view takes part, since names must be unique */
+.vt-detail .vt-icon {
+	view-transition-name: icon-preview;
+}
+
+.vt-detail .vt-title {
+	view-transition-name: icon-title;
+}
+
+.vt-detail .vt-code {
+	view-transition-name: icon-code;
+}
+
+::view-transition-group(*) {
+	animation-duration: 350ms;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vt-paging::view-transition-group(*),
+.vt-paging::view-transition-old(*),
+.vt-paging::view-transition-new(*) {
+	animation: none;
+}
+
+.vt-paging::view-transition-old(*) {
+	display: none;
+}
+
+.vt-paging::view-transition-old(icon-preview) {
+	display: block;
+	animation: 200ms ease both vt-fade-out;
+}
+
+.vt-paging::view-transition-new(icon-preview) {
+	animation: 200ms ease both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes vt-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+html:has(dialog[open]) {
+	overflow: hidden;
+}

@@ -11,6 +11,7 @@ interface PanelState {
 	showCustomize: boolean;
 	activeCategories: string[];
 	selectedCategory: string | null;
+	codeFormat: string;
 	setQuery: (query: string) => void;
 	focusSearch: () => void;
 	scrollToSearch: () => void;
@@ -18,6 +19,7 @@ interface PanelState {
 	toggleCustomize: () => void;
 	setActiveCategories: (categories: string[]) => void;
 	setSelectedCategory: (cat: string | null) => void;
+	setCodeFormat: (format: string) => void;
 }
 
 export const usePanel = create<PanelState>((set) => ({
@@ -26,6 +28,7 @@ export const usePanel = create<PanelState>((set) => ({
 	showCustomize: false,
 	activeCategories: categories.map((c) => c.name),
 	selectedCategory: null,
+	codeFormat: "SVG",
 	setQuery: (query) => set({ query }),
 	focusSearch: () => searchInputRef.current?.focus(),
 	scrollToSearch: () => scrollToToolbar(searchInputRef.current),
@@ -33,4 +36,5 @@ export const usePanel = create<PanelState>((set) => ({
 	toggleCustomize: () => set((s) => ({ showCustomize: !s.showCustomize })),
 	setActiveCategories: (activeCategories) => set({ activeCategories }),
 	setSelectedCategory: (selectedCategory) => set({ selectedCategory }),
+	setCodeFormat: (codeFormat) => set({ codeFormat }),
 }));
