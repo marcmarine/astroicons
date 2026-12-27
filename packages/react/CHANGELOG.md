@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.8.0](https://github.com/marcmarine/astroicons/compare/react-v0.7.0...react-v0.8.0) (2026-12-27)
+
+
+### Features
+
+* Accept unhyphenated names in Icon ([5240d2d](https://github.com/marcmarine/astroicons/commit/5240d2d9c18302f926997286f3d229073b5fdb8e))
+* Add septile aspect icons ([dd7e934](https://github.com/marcmarine/astroicons/commit/dd7e93463de0662b9043b4074b8e0499885d9ced))
+
+
+### Bug Fixes
+
+* Refine quintile icon geometry ([c6e021a](https://github.com/marcmarine/astroicons/commit/c6e021a6439b67d7b1f29034f074ea7cb88ad2c8))
+
 ## [0.7.0](https://github.com/marcmarine/astroicons/compare/react-v0.6.0...react-v0.7.0) (2026-12-26)
 
 
