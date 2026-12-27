@@ -40,6 +40,8 @@ export function Symbol({ name }: { name: IconName }) {
 }
 ```
 
+Hyphens in `name` are optional: `biquintile` resolves to `bi-quintile`. The unhyphenated aspect names are typed as `IconAlias`.
+
 > ⚠️ `Icon` imports the full icon registry. Use it only when you need to resolve an icon at runtime; otherwise prefer individual imports.
 
 ## Props

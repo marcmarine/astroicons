@@ -1,10 +1,14 @@
 import { createElement, forwardRef } from "react";
-import { icons, type IconName } from "./iconRegistry";
+import { findByAlias, type IconAlias } from "./aliases";
+import { type IconName, icons } from "./iconRegistry";
 import type { IconProps } from "./types";
 
-const Icon = forwardRef<SVGSVGElement, IconProps & { name: IconName }>(
+const Icon = forwardRef<
+	SVGSVGElement,
+	IconProps & { name: IconName | IconAlias }
+>(
 	({ name, ...props }, ref) => {
-		const Component = icons[name];
+		const Component = icons[name as IconName] ?? findByAlias(String(name));
 
 		if (!Component) {
 			if (process.env.NODE_ENV !== "production") {

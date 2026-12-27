@@ -43,11 +43,28 @@ const toIconNode = ({ name, attributes, children }: INode): IconNodeElement =>
 const hashSvg = (svg: string) =>
 	`sha256:${createHash("sha256").update(svg).digest("hex")}`;
 
+// `Icon` ignores hyphens when resolving names, so they must stay unique without them
+const assertUniqueAliases = (iconNames: string[]) => {
+	const seen = new Map<string, string>();
+
+	for (const iconName of iconNames) {
+		const alias = iconName.replaceAll("-", "");
+		const existing = seen.get(alias);
+		if (existing) {
+			throw new Error(
+				`Icons "${existing}" and "${iconName}" only differ in their hyphens`,
+			);
+		}
+		seen.set(alias, iconName);
+	}
+};
+
 async function main() {
 	await mkdir(OUT_DIR, { recursive: true });
 	const files = (await readdir(ICONS_DIR))
 		.filter((f) => f.endsWith(".svg"))
 		.sort((a, b) => a.localeCompare(b));
+	assertUniqueAliases(files.map((f) => f.replace(/\.svg$/, "")));
 	const exports = [];
 	const registryImports = [];
 	const registryEntries = [];
