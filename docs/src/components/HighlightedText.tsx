@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { escapeRegExp } from "../lib/utils";
+import { escapeRegExp, stripSeparators } from "../lib/utils";
 
 interface HighlightedTextProps {
 	text: string;
@@ -12,9 +12,14 @@ export function HighlightedText({
 	highlight,
 	className = "font-semibold",
 }: HighlightedTextProps): React.JSX.Element {
-	if (!highlight) return <>{text}</>;
+	const characters = [...stripSeparators(highlight)];
+	if (characters.length === 0) return <>{text}</>;
 
-	const matcher = new RegExp(escapeRegExp(highlight), "gi");
+	// Same match as the search, which ignores hyphens and spaces
+	const matcher = new RegExp(
+		characters.map(escapeRegExp).join("[-\\s]*"),
+		"gi",
+	);
 	const parts: ReactNode[] = [];
 	let cursor = 0;
 

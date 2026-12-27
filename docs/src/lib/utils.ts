@@ -28,6 +28,8 @@ export function formatSvg(svg: string): string {
 export const toPascalCase = (s: string) =>
 	s.split("-").map(capitalize).join("");
 
+export const stripSeparators = (s: string) => s.replace(/[-\s]+/g, "");
+
 export function escapeRegExp(value: string): string {
 	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
